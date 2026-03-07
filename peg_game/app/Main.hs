@@ -19,7 +19,7 @@ data Link = Link {
 } deriving Show
 
 getPeg :: Board -> Int -> Peg
-getPeg brd identity = snd (head [ x | x <- brd, fst x == identity]) 
+getPeg brd identity = snd (head [ x | x <- brd, fst x == identity])
 
 getBoardMax :: Board -> Int
 getBoardMax brd = fst (last brd)
@@ -74,7 +74,7 @@ foundationalBoard :: Int -> [(Int, [Int])]
 foundationalBoard rows = zip [1..rows] (map reverse (zipWith addRows (getTri rows) [1..rows]))
 
 pegValues :: Int -> [Int] -> [Int]
-pegValues rows empties = [switchPeg tup | tup <- zip empties (take (getMax rows) (repeat 1))]
+pegValues rows empties = [switchPeg tup | tup <- zip empties (replicate (getMax rows) 1)]
 
 switchPeg :: (Int, Int) -> Int
 switchPeg (x, y) = if y == 0 then y else x
@@ -88,4 +88,3 @@ getTri rows = scanl1 (+) [1..rows]
 
 getMax :: Int -> Int
 getMax rows = last (getTri rows)
- 
